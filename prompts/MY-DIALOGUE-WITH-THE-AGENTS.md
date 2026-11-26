@@ -13,6 +13,7 @@ One readable record of every message the user typed to any of the five agents (m
 | 04 | [prompts/04-cls-template.md](04-cls-template.md) | Build the LuaLaTeX class `closettwin.cls` (cover, Hebrew/English, components) |
 | 05 | [prompts/05-skills-and-full-draft.md](05-skills-and-full-draft.md) | QA/production skills and the first full draft |
 | 06 | [prompts/06-qa-incidents-redteam.md](06-qa-incidents-redteam.md) | Transcripts, nine user-found incidents, full QA, content red team |
+| 09 | [prompts/09-todo-release-status.md](09-todo-release-status.md) | Verify release status, update TODO, and save the task prompts |
 
 Other records: the automatic log of every prompt is in [prompts/log/](log/); full session transcripts (tool output omitted) are in [prompts/sessions/](sessions/); the skills the team uses are in [.claude/skills/](../.claude/skills/); incidents are in [incidents/](../incidents/); QA reports in [qa/reports/](../qa/reports/).
 

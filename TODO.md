@@ -3,6 +3,20 @@
 Status: ☐ open · ◐ in progress · ☑ done · ⧗ blocked. Each task has **one** owner and a **check** that proves it is done.
 Stages and dependencies are in `PLAN.md`.
 
+## Release status
+
+| Task ID | Status | Evidence |
+|---|---|---|
+| T2.1, T2.3–T2.4 | ☑ Template checks passed | [Skeleton test image](docs/screenshots/cls-stage-1.png), [QA font check](qa/reports/06-final-qa-super.md), [contents image](docs/screenshots/shot-contents.png), and [component demo](docs/screenshots/cls-components-150dpi.png). |
+| T2.2, T2.6 | ☐ Implemented, specific demos unverified | QA passed the [report's Hebrew page](qa/reports/06-final-qa-super.md). The [cover](docs/screenshots/cls-stage-5.png) and [banner with footer](docs/screenshots/cls-stage-2.png) are visible in separate renders. The chapter 14 check page and three-page cover demo remain unverified. |
+| T2.7, T4.1–T4.2 | ☑ Build checks passed | The [command reference](docs/cls-commands.md) documents the IEEE bibliography. [Release QA, REL1–REL2](qa/reports/07-release-check.md) records a clean four-command build of [the full example](main.tex), with ten chapters and the [Hebrew summary](chapters/00-summary-he.tex). |
+| T6.1–T6.8 | ☐ In the PDF, checklist unverified | [Figures](figures/) and [Chapter 1 stat cards](chapters/01-intro.tex) appear in the [report](main.pdf). [QA](qa/reports/06-final-qa-super.md) records visual checks, including F5 and F6. Full [§8 checklist](art/chart-style-guide.md) coverage remains unverified. F6 shows retailer economics under [PRD decision MC-2](PRD.md), which supersedes the break-even month specification in T6.6. |
+| T7.1–T7.11 | ☐ Written and compiled, additional checks open | [All chapter sources](chapters/) are in the [successful release build](qa/reports/07-release-check.md). [Final QA](qa/reports/06-final-qa-super.md) verifies the Hebrew layout and records the five-page Chapter 8, accepted in [PLAN decision D-4](PLAN.md). Full chapter-by-chapter verification of page budgets, claim attribution, and forbidden commands remains open. |
+| T10.1–T10.2 | ☑ README and reproducibility verified | The [README](README.md) has the four build commands, links to the [MiKTeX package list](docs/template-README.md) and skill files, and shows the repository structure. [Release QA, REL1 and REL5](qa/reports/07-release-check.md) records the 46-page fresh-clone build and link checks. |
+| T10.3a | ☑ PDF published on main | The final [main.pdf](main.pdf) is tracked on `origin/main`, last updated in commit `b85cd6b`. |
+| T10.3b | ☐ Release tag open | The checkout has no tags. The [release report](qa/reports/07-release-check.md) verifies the PDF and tracked files. |
+| T1.9, T9.3, T10.4, T20.11 | ☐ Human checks open | Browser checks and the user's page-by-page sign-off remain open. See the [QA sign-off lines](qa/reports/06-final-qa-super.md) and [Hebrew claim trace](writer/claim-trace.md). |
+
 ## S1: Requirements
 | ID | Task | Owner | Check | Status |
 |---|---|---|---|---|
@@ -20,13 +34,13 @@ Stages and dependencies are in `PLAN.md`.
 ## S2: CLS (fix-se)
 | ID | Task | Owner | Check | Status |
 |---|---|---|---|---|
-| T2.1 | Skeleton on `book` oneside + geometry 15.0 cm + fonts by path + `\tracinglostchars=3` + babel `bidi=basic` (v0.1) | fix-se | Test page; `pdffonts` | ☐ |
+| T2.1 | Skeleton on `book` oneside + geometry 15.0 cm + fonts by path + `\tracinglostchars=3` + babel `bidi=basic` (v0.1) | fix-se | Test page; `pdffonts` | ☑ |
 | T2.2 | `hebrewpage`, Hebrew heading → Rubik, `\pct`, `\usd`, `\ils` (v0.2) | fix-se | The ch. 14 check page renders correctly (viewed as an image) | ☐ |
-| T2.3 | Headings in Playfair (lining numerals), chapter opener, TOC, lists (v0.3) | fix-se | TOC page image | ☐ |
-| T2.4 | Tables (booktabs, ivory header), captions, stat card, pull quote, `\assumption`, TikZ keys (v0.4) | fix-se | Demo page image | ☐ |
+| T2.3 | Headings in Playfair (lining numerals), chapter opener, TOC, lists (v0.3) | fix-se | TOC page image | ☑ |
+| T2.4 | Tables (booktabs, ivory header), captions, stat card, pull quote, `\assumption`, TikZ keys (v0.4) | fix-se | Demo page image | ☑ |
 | T2.5 | TikZ style-key list → fix-se | art-se | REQUEST sent with the key names + values | ☑ |
 | T2.6 | Cover, inset banner (shipout hook), footer with page number, `\frontmatter`/`\mainmatter`, `\FloatBarrier`, palette-only hyperref (v0.5) | fix-se | 3-page demo: cover with no footer, banner elsewhere | ☐ |
-| T2.7 | biblatex IEEE + `\urlstyle{same}` + command list + full example (v1.0) | fix-se | Example builds clean with the 4 commands | ☐ |
+| T2.7 | biblatex IEEE + `\urlstyle{same}` + command list + full example (v1.0) | fix-se | Example builds clean with the 4 commands | ☑ |
 | T2.8 | `TEXTWIDTH_IN = 5.906` (15.0 cm) + a fixed canvas, no `bbox tight`, fonttype 42, no fallback (RT-A8, RT-Q4) | art-se | Every figure PDF is exactly 15.0 cm wide; `pdffonts` clean | ☑ |
 
 ## S3: QA skills (fix-se writes, qa-se supplies the criteria)
@@ -40,8 +54,8 @@ Stages and dependencies are in `PLAN.md`.
 ## S4–S5: Skeleton and outline
 | ID | Task | Owner | Check | Status |
 |---|---|---|---|---|
-| T4.1 | `main.tex` (cover fields, front matter, `\input` of 10 chapters, bibliography) | master-se | Compiles | ☐ |
-| T4.2 | Chapter stubs `chapters/01-intro … 10-conclusion.tex` + `00-exec-summary-he.tex` | writer-se | Compiles to 10 titled chapters + the Hebrew stub | ☐ |
+| T4.1 | `main.tex` (cover fields, front matter, `\input` of 10 chapters, bibliography) | master-se | Compiles | ☑ |
+| T4.2 | Chapter stubs `chapters/01-intro.tex` … `chapters/10-conclusion.tex` + `chapters/00-summary-he.tex` | writer-se | Compiles to 10 titled chapters + the Hebrew summary | ☑ |
 | T5.0 | Claim-trace table: every statistic with its quote and page (R-13) | writer-se | qa-se spot-checks 5 | ☑ |
 | T5.1 | `writer/outline.md`: sections, the claim each proves, its sources, page budget | writer-se | master-se approves against PRD §6 | ☑ |
 | T5.2 | `python/data/assumptions.csv`: every financial assumption (prices, CAC, churn, costs), one source of truth | writer-se proposes → art-se owns the file | Every number in ch. 5 and 8 traces to a row | ☑ |
@@ -63,17 +77,17 @@ Check for every figure: the style-guide §8 checklist, viewed inside the built P
 ## S7: Chapters (writer-se), in this order
 | ID | File | Pages | Status |
 |---|---|---|---|
-| T7.1 | `01-intro-problem.tex` | 3 | ☐ |
+| T7.1 | `01-intro.tex` | 3 | ☐ |
 | T7.2 | `02-market.tex` | 4 | ☐ |
 | T7.3 | `03-competition.tex` | 3 | ☐ |
-| T7.4 | `04-product-tech.tex` | 4 | ☐ |
+| T7.4 | `04-product.tex` | 4 | ☐ |
 | T7.5 | `05-business-model.tex` | 3 | ☐ |
 | T7.6 | `06-gtm.tex` (funnel table + pilot design) | 2 | ☐ |
-| T7.7 | `07-ops-team-roadmap.tex` | 2 | ☐ |
-| T7.8 | `08-financials.tex` (formula (1), assumptions table, sensitivity) | 3 | ☐ |
+| T7.7 | `07-operations.tex` | 2 | ☐ |
+| T7.8 | `08-finance.tex` (formula (1), assumptions table, sensitivity) | 3 | ☐ |
 | T7.9 | `09-risks.tex` | 2 | ☐ |
 | T7.10 | `10-conclusion.tex` | 1 | ☐ |
-| T7.11 | `00-exec-summary-he.tex` (Hebrew, RTL, exactly 1 page; written **last**) | 1 (front) | ☐ |
+| T7.11 | `00-summary-he.tex` (Hebrew, RTL, exactly 1 page; written **last**) | 1 (front) | ☐ |
 
 Check for every chapter: it compiles, it is within ±1 page of budget, every claim is `\cite`d or `\assumption`, and no forbidden command appears (T3).
 
@@ -84,9 +98,10 @@ Check for every chapter: it compiles, it is within ±1 page of budget, every cla
 | T8.2 | Fix loop until no blocker or major findings remain | owners per finding | The re-check by qa-se passes | ☐ |
 | T9.1 | Red team the PDF from a fresh session (book Prompt 9) | qa-se | 10 weakest points, each with page and quote | ☐ |
 | T9.2 | Log each one Adopted/Rejected in PRD §10; fix the adopted ones | master-se | Review log updated | ☐ |
-| T10.1 | README: build, MiKTeX package list, skills list + files, structure | master-se | FS8, S3 pass | ☐ |
-| T10.2 | Fresh-clone reproducibility build | qa-se | Same page count (FS6) | ☐ |
-| T10.3 | Commit the final `main.pdf` + tag | master-se | `git ls-files main.pdf` | ☐ |
+| T10.1 | README: build, MiKTeX package list, skills list + files, structure | master-se | FS8, S3 pass | ☑ |
+| T10.2 | Fresh-clone reproducibility build | qa-se | Same page count (FS6) | ☑ |
+| T10.3a | Publish the final `main.pdf` on `main` | master-se | `git ls-tree origin/main -- main.pdf` shows the final PDF | ☑ |
+| T10.3b | Create a release tag | master-se | Release tag exists on `origin` | ☐ |
 | T10.4 | The user's own page-by-page look (book §19.5 #5–6) | user | Sign-off | ☐ |
 
 ## v2.0: tasks from the user's answers (PRD rows UD-1…UD-8)
