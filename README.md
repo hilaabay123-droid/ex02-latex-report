@@ -8,8 +8,19 @@
 
 **Read it:** [`main.pdf`](main.pdf) (46 pages) · **What we promised:** [`PRD.md`](PRD.md) · **How and in what order:** [`PLAN.md`](PLAN.md) · **Who does what:** [`TODO.md`](TODO.md) · **How we talked to the agents:** [`prompts/`](prompts/)
 
+## Project Highlights
+
+- **Bilingual business plan.** Published a 46-page report with a Hebrew executive summary and an English body. It describes a proposed phone-scan size recommender and a planned retailer pilot. [Report](main.pdf) · [Product concept](chapters/04-product.tex) · [Pilot design](chapters/06-gtm.tex)
+- **Financial modeling.** Built a five-year Python model and tested how changes in pilot conversion, orders per client, and European expansion timing affect the projections. [Financial model](python/model.py) · [Sensitivity analysis](python/company_sensitivity.py)
+- **Reusable report design.** Built and iterated on a LuaLaTeX class with a TikZ magazine cover, right-to-left Hebrew support, and reusable page components. [Command reference](docs/cls-commands.md) · [Class changelog](fix/CHANGELOG.md)
+- **AI agent workflow.** Coordinated five Claude Code agents in separate PowerShell sessions with explicit file ownership. A PING/PONG test confirmed all 20 directed messaging paths. [Team rules](CLAUDE.md) · [Mesh check](docs/mesh-check.md)
+- **Command-line build.** Release QA rebuilt the report from a fresh clone with LuaLaTeX and Biber and reproduced the checked PDF’s page count and extracted text. [Release check](qa/reports/07-release-check.md)
+- **Documented decisions.** Recorded user prompts and agent responses in chronological order and tracked decisions from an independent review of the business plan. [Dialogue](prompts/MY-DIALOGUE-WITH-THE-AGENTS.md) · [Red-team decisions](docs/red-team-review.md)
+- **Quality assurance.** Checked Hebrew text direction, figures, tables, and the code appendix. Layout defects led to changes in the shared class and new checks. [QA report](qa/reports/06-final-qa-super.md) · [Example incident](incidents/12-appendix-label-column-list-entries.md)
+
 ## Table of Contents
 
+- [Project Highlights](#project-highlights)
 - [1. The report at a glance](#1-the-report-at-a-glance)
 - [2. The agent team](#2-the-agent-team)
 - [3. How we worked](#3-how-we-worked)

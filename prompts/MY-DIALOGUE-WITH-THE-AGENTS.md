@@ -16,10 +16,11 @@ One readable record of every message the user typed to the project agents (maste
 | 09 | [prompts/09-todo-release-status.md](09-todo-release-status.md) | Verify release status, update TODO, and save the task prompts |
 | 10 | [prompts/10-clone-and-configure.md](10-clone-and-configure.md) | Clone the repository and verify GitHub access and Git author settings |
 | 11 | [prompts/11-readme-table-of-contents.md](11-readme-table-of-contents.md) | Add and verify a clickable table of contents in the README |
+| 12 | [prompts/12-readme-project-highlights.md](12-readme-project-highlights.md) | Document seven verified project achievements and link to the evidence |
 
 Other records: the automatic log of every prompt is in [prompts/log/](log/); full session transcripts (tool output omitted) are in [prompts/sessions/](sessions/); the skills the team uses are in [.claude/skills/](../.claude/skills/); incidents are in [incidents/](../incidents/); QA reports in [qa/reports/](../qa/reports/).
 
-Total: 30 messages.
+Total: 31 messages.
 
 ---
 
@@ -829,3 +830,67 @@ Request approval if additional permissions are required.
 </details>
 
 **Agent:** Added a clickable table of contents for the nine major README sections and checked each link against its heading. Saved the request as prompts/11-readme-table-of-contents.md and recorded both Codex requests in the dialogue.
+
+### 19:42 - Codex
+
+> Continue working on the ex02-latex-report repository. Perform all operations through the CLI in Windows PowerShell. Before making changes, verify that the working tree is clean and pull the latest changes from origin/main using a fast-forward-only pull.
+
+<details><summary>full text</summary>
+
+```text
+Continue working on the ex02-latex-report repository.
+
+Perform all operations through the CLI in Windows PowerShell.
+
+Before making changes, verify that the working tree is clean and pull the latest changes from origin/main using a fast-forward-only pull. Stop and report any conflicts.
+
+Review README.md and the relevant project files.
+
+Add a concise section titled "Project Highlights" after the project introduction and before the Table of Contents.
+
+Requirements:
+- Summarize 5-7 key project achievements.
+- Highlight the project's distinctive features, AI agent workflow, CLI-based development, design process, documentation, and quality assurance, where supported by repository evidence.
+- Include only verified achievements.
+- Distinguish completed deliverables from planned capabilities.
+- Add relative links to supporting repository files where useful.
+- Avoid unsupported claims, excessive detail, and repetition.
+- Match the existing README style.
+- Preserve all existing content and headings.
+- Update the Table of Contents to include Project Highlights.
+- Verify all new links and Markdown anchors.
+
+Prompt documentation:
+1. Save this exact prompt verbatim as prompts/12-readme-project-highlights.md.
+2. Document any actual follow-up prompts in the same file.
+3. Update prompts/MY-DIALOGUE-WITH-THE-AGENTS.md according to the existing documentation conventions.
+4. Preserve all previous prompt documentation.
+
+Version control:
+1. Review all changes using git diff and git status.
+2. Run git diff --check.
+3. Verify that the Git author is Shirel Giladi.
+4. Stage only README.md and the relevant prompt documentation files.
+5. Commit with the message:
+   docs: add verified project highlights to README
+6. Push the commit to origin/main.
+7. Verify that the commit and changed files exist on GitHub.
+8. Verify that the commit is associated with the GitHub account shirelgiladi.
+
+Report:
+- The complete Project Highlights section.
+- Supporting evidence for each achievement.
+- Validation results.
+- Saved prompt paths.
+- Commit hash and author.
+- GitHub commit URL.
+- Push result.
+- Final working tree status.
+
+Do not modify TODO.md or any unrelated files.
+Request approval if additional permissions are required.
+```
+
+</details>
+
+**Agent:** Confirmed that main was clean and up to date, then added seven evidence-backed highlights to the README and linked the section from the table of contents. Saved the request as prompts/12-readme-project-highlights.md.
