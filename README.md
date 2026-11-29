@@ -8,6 +8,18 @@
 
 **Read it:** [`main.pdf`](main.pdf) (46 pages) · **What we promised:** [`PRD.md`](PRD.md) · **How and in what order:** [`PLAN.md`](PLAN.md) · **Who does what:** [`TODO.md`](TODO.md) · **How we talked to the agents:** [`prompts/`](prompts/)
 
+## Table of Contents
+
+- [1. The report at a glance](#1-the-report-at-a-glance)
+- [2. The agent team](#2-the-agent-team)
+- [3. How we worked](#3-how-we-worked)
+- [4. Design system](#4-design-system)
+- [5. Skills](#5-skills)
+- [6. Quality](#6-quality)
+- [7. Our dialogue with the agents](#7-our-dialogue-with-the-agents)
+- [8. Build it yourself](#8-build-it-yourself)
+- [9. Authors](#9-authors)
+
 ---
 
 ## 1. The report at a glance

@@ -1,6 +1,6 @@
 # My dialogue with the agents
 
-One readable record of every message the user typed to any of the five agents (master-se, writer-se, art-se, qa-se, fix-se), in time order across all days, each followed by a short summary of what the agent answered or did. Times are local. The summaries are the opening of the agent's last reply to that message.
+One readable record of every message the user typed to the project agents (master-se, writer-se, art-se, qa-se, fix-se, and Codex), in time order across all days, each followed by a short summary of what the agent answered or did. Times are local. The summaries are the opening of the agent's last reply to that message.
 
 ## Guide: what each prompt stage was for
 
@@ -14,10 +14,12 @@ One readable record of every message the user typed to any of the five agents (m
 | 05 | [prompts/05-skills-and-full-draft.md](05-skills-and-full-draft.md) | QA/production skills and the first full draft |
 | 06 | [prompts/06-qa-incidents-redteam.md](06-qa-incidents-redteam.md) | Transcripts, nine user-found incidents, full QA, content red team |
 | 09 | [prompts/09-todo-release-status.md](09-todo-release-status.md) | Verify release status, update TODO, and save the task prompts |
+| 10 | [prompts/10-clone-and-configure.md](10-clone-and-configure.md) | Clone the repository and verify GitHub access and Git author settings |
+| 11 | [prompts/11-readme-table-of-contents.md](11-readme-table-of-contents.md) | Add and verify a clickable table of contents in the README |
 
 Other records: the automatic log of every prompt is in [prompts/log/](log/); full session transcripts (tool output omitted) are in [prompts/sessions/](sessions/); the skills the team uses are in [.claude/skills/](../.claude/skills/); incidents are in [incidents/](../incidents/); QA reports in [qa/reports/](../qa/reports/).
 
-Total: 28 messages.
+Total: 30 messages.
 
 ---
 
@@ -735,3 +737,95 @@ push, and confirm the final commit hash. This is the final release.
 </details>
 
 **Agent:** The count is fixed in the README, in two places, and in the PRD with a note that it was 29 at v1.1. I left TODO.md T1.1 alone because it records the count at that earlier stage. I'm waiting on fix-se for the ASCII-copy fix to the CLS.
+
+---
+
+## 2026-11-29
+
+### 19:25 - Codex
+
+> Work entirely through the CLI in Windows PowerShell. Clone the following GitHub repository into the current working directory: gh repo clone hilaabay123-droid/ex02-latex-report
+
+<details><summary>full text</summary>
+
+```text
+Work entirely through the CLI in Windows PowerShell.
+
+Clone the following GitHub repository into the current working directory:
+
+gh repo clone hilaabay123-droid/ex02-latex-report
+
+1. Clone the repository and enter the project directory.
+2. Verify that my authenticated GitHub username is shirelgiladi.
+3. Verify that I have write access to the repository.
+4. Configure the repository-local Git author name as Shirel Giladi and use my verified GitHub-associated email or GitHub noreply email. Ask me to confirm the email if necessary.
+5. Verify that the current branch is main and pull the latest changes using git pull --ff-only origin main.
+6. Review README.md, TODO.md, and the existing prompt documentation structure.
+7. Save this exact prompt verbatim in the prompts directory, using the next available sequential number and the existing file naming convention.
+8. Report the repository path, authenticated GitHub username, Git author configuration, current branch, latest commit, pull result, and saved prompt path.
+
+Do not modify README.md or TODO.md yet.
+Do not commit or push yet.
+Request approval if additional permissions are required.
+Do not expose authentication tokens.
+```
+
+</details>
+
+**Agent:** Cloned the repository, confirmed write access for shirelgiladi, configured the local Git author, and verified that main was up to date. Saved the prompt as prompts/10-clone-and-configure.md.
+
+### 19:28 - Codex
+
+> Continue working on the ex02-latex-report repository. Perform all operations through the CLI in Windows PowerShell. Review README.md and add a clear, clickable Table of Contents near the beginning of the document.
+
+<details><summary>full text</summary>
+
+```text
+Continue working on the ex02-latex-report repository.
+
+Perform all operations through the CLI in Windows PowerShell.
+
+Review README.md and add a clear, clickable Table of Contents near the beginning of the document.
+
+Requirements:
+- Include all major existing sections.
+- Use valid GitHub Markdown anchor links.
+- Match the existing documentation style.
+- Preserve all existing content and headings.
+- Verify that every link points to the correct heading.
+- Avoid unrelated changes.
+
+Prompt documentation:
+1. Save this exact prompt verbatim as prompts/11-readme-table-of-contents.md.
+2. Document any actual follow-up prompts in the same file.
+3. Preserve prompts/10-clone-and-configure.md.
+4. Update MY-DIALOGUE-WITH-THE-AGENTS.md according to the existing documentation conventions.
+
+Version control:
+1. Review all changes using git diff and git status.
+2. Run git diff --check.
+3. Verify that the Git author is Shirel Giladi.
+4. Stage README.md and the relevant prompt documentation files, including prompts 10 and 11.
+5. Commit with the message:
+   docs: add clickable table of contents to README
+6. Push the commit to origin/main.
+7. Verify that the commit and changed files exist on GitHub.
+8. Verify that the commit is associated with the GitHub account shirelgiladi.
+
+Report:
+- A summary of the changes.
+- Validation results.
+- Saved prompt paths.
+- Commit hash and author.
+- GitHub commit URL.
+- Push result.
+- Final working tree status.
+
+Do not modify TODO.md or unrelated files.
+Do not add the Project Highlights section yet.
+Request approval if additional permissions are required.
+```
+
+</details>
+
+**Agent:** Added a clickable table of contents for the nine major README sections and checked each link against its heading. Saved the request as prompts/11-readme-table-of-contents.md and recorded both Codex requests in the dialogue.
